@@ -1,0 +1,46 @@
+name: daily-video
+
+on:
+  schedule:
+    - cron: "30 3 * * *"   # 09:00 IST every day
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Topic (leave empty for the next line of topics.txt, or let Claude pick)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          pip install -r requirements.txt
+          npm install -g @anthropic-ai/claude-code
+      - name: Make video
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          TOPIC: ${{ github.event.inputs.topic }}
+        run: |
+          if [ -n "$TOPIC" ]; then
+            python make.py "$TOPIC"
+          else
+            python make.py --next
+          fi
+      - name: Commit video
+        run: |
+          git config user.name "video-bot"
+          git config user.email "video-bot@users.noreply.github.com"
+          git add output/
+          git commit -m "New video: $(ls -t output/*.mp4 | head -1)" || echo "nothing to commit"
+          git push
