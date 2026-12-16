@@ -50,3 +50,12 @@ cp .env.example .env                                    # optional: ElevenLabs k
 - Font: Anton (SIL Open Font License).
 
 `make.py` is the earlier stock-footage pipeline (Pexels plus edge-tts). `town.py` reuses its caption and ffmpeg helpers.
+
+## Publish to YouTube automatically
+
+1. In Google Cloud Console, enable **YouTube Data API v3** and create an OAuth client (type: Desktop app).
+2. Put `YT_CLIENT_ID` and `YT_CLIENT_SECRET` in `.env`, then run `python upload.py --auth` and sign in with the channel's Google account. It prints `YT_REFRESH_TOKEN`.
+3. Add `ANTHROPIC_API_KEY`, `YT_CLIENT_ID`, `YT_CLIENT_SECRET` and `YT_REFRESH_TOKEN` as GitHub repo secrets.
+4. Go to **Actions → publish → Run workflow**, type your idea, and it writes, renders, uploads and commits.
+
+Uploads are public, and `page.json` marks them as made for kids (change `made_for_kids` if that's wrong for your channel). Videos with placeholder clips are never uploaded. Note: until Google audits your API project, uploads through the API are forced to private.

@@ -134,8 +134,13 @@ def spoken_lines(s: dict) -> list[str]:
 # ---------------------------------------------------------------- 2. voice
 async def _tts(text: str, voice: str, rate: str, mp3: Path) -> list[dict]:
     import edge_tts
+    import edge_tts.communicate as etc
+    if os.environ.get("SSL_CERT_FILE"):  # corporate/school proxies re-sign TLS
+        import ssl
+        etc.SSL_CTX = ssl.create_default_context(cafile=os.environ["SSL_CERT_FILE"])
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
     words, audio = [], bytearray()
-    comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary")
+    comm = edge_tts.Communicate(text, voice, rate=rate, boundary="WordBoundary", proxy=proxy)
     async for ch in comm.stream():
         if ch["type"] == "audio":
             audio += ch["data"]

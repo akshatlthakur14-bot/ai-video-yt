@@ -1,0 +1,47 @@
+name: publish
+# Idea in -> episode written -> video rendered -> uploaded to YouTube -> committed. Start it from the Actions tab
+# (or the GitHub app) with one idea. Also uploads any rendered video in output/ that isn't on YouTube yet.
+on:
+  workflow_dispatch:
+    inputs:
+      idea:
+        description: "Your idea, e.g. In this town, every time you yawn, you float"
+        required: true
+  push:
+    paths: ["output/*.mp4"]
+permissions:
+  contents: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Install
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg libcairo2-dev pkg-config
+          pip install -r requirements.txt
+          npm install -g @anthropic-ai/claude-code
+      - name: Write and render the idea
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IDEA: ${{ github.event.inputs.idea }}
+        run: python town.py all "$IDEA"
+      - name: Upload to YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: python upload.py output/*.mp4
+      - name: Commit
+        run: |
+          git config user.name "town-bot"
+          git config user.email "town-bot@users.noreply.github.com"
+          git add episodes/ output/
+          git commit -m "Publish: ${{ github.event.inputs.idea || 'new renders' }}" || echo "nothing to commit"
+          git push
