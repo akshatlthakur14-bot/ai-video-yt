@@ -32,7 +32,7 @@ CLIP_LEN = 10.0
 LEAD_IN = 0.15
 MAX_TEMPO = 1.2
 EDGE_MAX_RATE = 45  # % faster speaking rate edge-tts may use to fit a block  # seconds of silence before each block's voiceover
-EDGE_VOICE = os.environ.get("EDGE_VOICE", "en-US-AnaNeural")  # a child voice
+EDGE_VOICE = os.environ.get("EDGE_VOICE", "en-US-AndrewMultilingualNeural")  # warm, confident
 
 VISUAL_STYLE = ("Roblox in-engine gameplay look, classic blocky Roblox avatars with 2D decal faces that change "
                 "expression, Bloxburg-style suburban town, bright saturated sunlight, soft bloom, candy-bright "
@@ -207,7 +207,7 @@ def block_voice(text: str, mp3: Path, offline: bool, room: float | None = None) 
     if os.environ.get("ELEVENLABS_API_KEY") and os.environ.get("ELEVENLABS_VOICE_ID"):
         words = eleven_tts(text, mp3)
     else:
-        base = int(os.environ.get("EDGE_RATE", "+20%").strip("%+"))
+        base = int(os.environ.get("EDGE_RATE", "+0%").strip("%+"))
         words = asyncio.run(make._tts(text, EDGE_VOICE, f"{base:+d}%", mp3))
         spoken = words[-1]["end"] + 0.15
         if room and spoken > room and base < EDGE_MAX_RATE:

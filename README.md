@@ -26,7 +26,7 @@ python town.py all "In this town, ..."                                          
 | 2. Script and storyboard | `claude -p` | `episodes/<ep>/episode.json`: a 159-word voiceover in 6 blocks (hook, world, "but me?", conflict, climax, heart), a character bible and 4–6 timed shots per clip |
 | 3. Video prompts | `town.py` | `prompts/clip1..6.json`, one self-contained prompt per clip (style block, the bible text word for word, timed shots, negative prompt), plus `EPISODE.md` with everything in one place |
 | 4. Clips | your video generator | save the six 10-second clips as `episodes/<ep>/clips/clip1.mp4 … clip6.mp4` |
-| 5. Voice | ElevenLabs (if you have a key) or edge-tts (free child voice) | one voiceover block per clip, placed at that clip's first cut and sped up to 1.2× at most so the words stay on their shots |
+| 5. Voice | ElevenLabs (if you have a key) or edge-tts (free; default voice Andrew) | one voiceover block per clip, placed at that clip's first cut and sped up to 1.2× at most so the words stay on their shots |
 | 6. Final video | ffmpeg + libass | `output/<ep>.mp4`: 1080×1920, 60 s, captions 3 words at a time with the spoken word highlighted, an "IN THIS TOWN" tag at the top |
 
 `render` works before you have any clips: missing clips become labelled placeholders, so you can check timing first.
