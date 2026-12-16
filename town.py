@@ -17,6 +17,7 @@ import argparse
 import asyncio
 import base64
 import json
+import math
 import os
 import shutil
 import sys
@@ -29,7 +30,8 @@ from make import FONTS, FPS, H, OUT, ROOT, W, log, run
 SERIES = "In This Town"
 CLIP_LEN = 10.0
 LEAD_IN = 0.15
-MAX_TEMPO = 1.2  # seconds of silence before each block's voiceover
+MAX_TEMPO = 1.2
+EDGE_MAX_RATE = 45  # % faster speaking rate edge-tts may use to fit a block  # seconds of silence before each block's voiceover
 EDGE_VOICE = os.environ.get("EDGE_VOICE", "en-US-AnaNeural")  # a child voice
 
 VISUAL_STYLE = ("Roblox in-engine gameplay look, classic blocky Roblox avatars with 2D decal faces that change "
@@ -193,7 +195,9 @@ def eleven_tts(text: str, mp3: Path) -> list[dict]:
     return words
 
 
-def block_voice(text: str, mp3: Path, offline: bool) -> tuple[list[dict], float]:
+def block_voice(text: str, mp3: Path, offline: bool, room: float | None = None) -> tuple[list[dict], float]:
+    """Returns word timings and the spoken length (last word end, not the file's trailing silence).
+    With edge-tts and a `room` in seconds, re-voices faster (up to EDGE_MAX_RATE) so the block fits."""
     text = " ".join(text.split())
     if offline:
         words = with_punctuation(make.estimate_words(text), text)
@@ -203,8 +207,14 @@ def block_voice(text: str, mp3: Path, offline: bool) -> tuple[list[dict], float]
     if os.environ.get("ELEVENLABS_API_KEY") and os.environ.get("ELEVENLABS_VOICE_ID"):
         words = eleven_tts(text, mp3)
     else:
-        words = asyncio.run(make._tts(text, EDGE_VOICE, os.environ.get("EDGE_RATE", "+0%"), mp3))
-    return with_punctuation(words, text), make.probe_duration(mp3)
+        base = int(os.environ.get("EDGE_RATE", "+20%").strip("%+"))
+        words = asyncio.run(make._tts(text, EDGE_VOICE, f"{base:+d}%", mp3))
+        spoken = words[-1]["end"] + 0.15
+        if room and spoken > room and base < EDGE_MAX_RATE:
+            need = int(math.ceil((spoken * (100 + base) / room) - 100))
+            rate = min(EDGE_MAX_RATE, max(base + 5, need))
+            words = asyncio.run(make._tts(text, EDGE_VOICE, f"{rate:+d}%", mp3))
+    return with_punctuation(words, text), words[-1]["end"] + 0.15
 
 
 def with_punctuation(words: list[dict], text: str) -> list[dict]:
@@ -241,6 +251,41 @@ def find_clip(d: Path, i: int) -> Path | None:
     return None
 
 
+def build_voice(ep: dict, work: Path, offline: bool) -> tuple[Path, list[dict], float]:
+    """One voiceover block per clip, each starting at its clip's first cut. Returns audio, word timings, length."""
+    # voice: one block per clip, each starting at its clip's first cut
+    voice_src = ("offline (silent)" if offline else
+                 "ElevenLabs" if os.environ.get("ELEVENLABS_API_KEY") else f"edge-tts {EDGE_VOICE}")
+    log("voice", voice_src)
+    words, inputs, delays, cursor = [], [], [], 0.0
+    for i, c in enumerate(ep["clips"]):
+        mp3 = work / f"vo{i + 1}.mp3"
+        start = max(i * CLIP_LEN + LEAD_IN, cursor + 0.15)
+        room = (i + 1) * CLIP_LEN + 0.3 - start
+        bw, dur = block_voice(c["vo"], mp3, offline, room)
+        if dur > room:  # squeeze up to 1.2x so the words stay on their shots
+            f = min(MAX_TEMPO, dur / room)
+            fast = work / f"vo{i + 1}_fit.mp3"
+            run(["ffmpeg", "-y", "-i", str(mp3), "-filter:a", f"atempo={f:.3f}", str(fast)])
+            mp3, dur = fast, dur / f
+            bw = [{"w": w["w"], "start": w["start"] / f, "end": w["end"] / f} for w in bw]
+            log("voice", f"clip {i + 1}: sped up {f:.2f}x to fit")
+        if start + dur > (i + 1) * CLIP_LEN + 1.0:
+            log("warn", f"clip {i + 1} voiceover runs {start + dur - (i + 1) * CLIP_LEN:.1f}s past its clip")
+        words += [{"w": w["w"], "start": w["start"] + start, "end": w["end"] + start} for w in bw]
+        inputs += ["-i", str(mp3)]
+        delays.append(start)
+        cursor = start + dur
+    total = max(6 * CLIP_LEN, cursor + 0.5)
+    mix = "".join(f"[{k}:a]aresample=44100,adelay={int(t * 1000)}:all=1[a{k}];" for k, t in enumerate(delays))
+    mix += "".join(f"[a{k}]" for k in range(6)) + "amix=inputs=6:normalize=0:duration=longest[a]"
+    voice = work / "voice.m4a"
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", mix, "-map", "[a]", "-t", f"{total:.2f}",
+         "-c:a", "aac", "-b:a", "192k", str(voice)])
+    log("voice", f"{len(words)} words, ends at {cursor:.1f}s")
+    return voice, words, total
+
+
 def cmd_render(d: Path, offline: bool, captions: bool) -> Path:
     make.load_env()
     ep = json.loads((d / "episode.json").read_text())
@@ -260,36 +305,7 @@ def cmd_render(d: Path, offline: bool, captions: bool) -> Path:
         visuals = work / "visuals.mp4"
         run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(visuals)])
 
-        # voice: one block per clip, each starting at its clip's first cut
-        voice_src = ("offline (silent)" if offline else
-                     "ElevenLabs" if os.environ.get("ELEVENLABS_API_KEY") else f"edge-tts {EDGE_VOICE}")
-        log("voice", voice_src)
-        words, inputs, delays, cursor = [], [], [], 0.0
-        for i, c in enumerate(ep["clips"]):
-            mp3 = work / f"vo{i + 1}.mp3"
-            bw, dur = block_voice(c["vo"], mp3, offline)
-            start = max(i * CLIP_LEN + LEAD_IN, cursor + 0.15)
-            room = (i + 1) * CLIP_LEN + 0.3 - start
-            if dur > room:  # squeeze up to 1.2x so the words stay on their shots
-                f = min(MAX_TEMPO, dur / room)
-                fast = work / f"vo{i + 1}_fit.mp3"
-                run(["ffmpeg", "-y", "-i", str(mp3), "-filter:a", f"atempo={f:.3f}", str(fast)])
-                mp3, dur = fast, dur / f
-                bw = [{"w": w["w"], "start": w["start"] / f, "end": w["end"] / f} for w in bw]
-                log("voice", f"clip {i + 1}: sped up {f:.2f}x to fit")
-            if start + dur > (i + 1) * CLIP_LEN + 1.0:
-                log("warn", f"clip {i + 1} voiceover runs {start + dur - (i + 1) * CLIP_LEN:.1f}s past its clip")
-            words += [{"w": w["w"], "start": w["start"] + start, "end": w["end"] + start} for w in bw]
-            inputs += ["-i", str(mp3)]
-            delays.append(start)
-            cursor = start + dur
-        total = max(6 * CLIP_LEN, cursor + 0.5)
-        mix = "".join(f"[{k}:a]aresample=44100,adelay={int(t * 1000)}:all=1[a{k}];" for k, t in enumerate(delays))
-        mix += "".join(f"[a{k}]" for k in range(6)) + "amix=inputs=6:normalize=0:duration=longest[a]"
-        voice = work / "voice.m4a"
-        run(["ffmpeg", "-y", *inputs, "-filter_complex", mix, "-map", "[a]", "-t", f"{total:.2f}",
-             "-c:a", "aac", "-b:a", "192k", str(voice)])
-        log("voice", f"{len(words)} words, ends at {cursor:.1f}s")
+        voice, words, total = build_voice(ep, work, offline)
 
         # captions + final render
         ass = work / "captions.ass"
@@ -309,12 +325,40 @@ def cmd_render(d: Path, offline: bool, captions: bool) -> Path:
     return out
 
 
+def srt_time(t: float) -> str:
+    ms = int(round(t * 1000))
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+
+
+def cmd_voice(d: Path, offline: bool) -> None:
+    """Voiceover only: voiceover.mp3 (60 s, block i starts at clip i) + voiceover.srt + words.json."""
+    make.load_env()
+    ep = json.loads((d / "episode.json").read_text())
+    work = Path(tempfile.mkdtemp(prefix="vo-"))
+    try:
+        voice, words, total = build_voice(ep, work, offline)
+        run(["ffmpeg", "-y", "-i", str(voice), "-c:a", "libmp3lame", "-b:a", "192k", str(d / "voiceover.mp3")])
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    chunks = make.chunk_words(words)
+    lines = []
+    for i, ch in enumerate(chunks):
+        end = min(chunks[i + 1][0]["start"], ch[-1]["end"] + 0.6) if i + 1 < len(chunks) else ch[-1]["end"] + 0.6
+        lines.append(f"{i + 1}\n{srt_time(ch[0]['start'])} --> {srt_time(end)}\n{' '.join(w['w'] for w in ch)}\n")
+    (d / "voiceover.srt").write_text("\n".join(lines))
+    (d / "words.json").write_text(json.dumps(words, indent=1))
+    log("done", f"{d.relative_to(ROOT)}/voiceover.mp3 ({total:.1f}s), voiceover.srt, words.json")
+
+
 def main() -> None:
     make.load_env()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("new").add_argument("topic")
     sub.add_parser("prompts").add_argument("episode", type=Path)
+    v = sub.add_parser("voice")
+    v.add_argument("episode", type=Path)
+    v.add_argument("--offline", action="store_true")
     r = sub.add_parser("render")
     r.add_argument("episode", type=Path)
     a_ = sub.add_parser("all")
@@ -327,6 +371,8 @@ def main() -> None:
         cmd_new(a.topic)
     elif a.cmd == "prompts":
         cmd_prompts(a.episode.resolve())
+    elif a.cmd == "voice":
+        cmd_voice(a.episode.resolve(), a.offline)
     elif a.cmd == "render":
         cmd_render(a.episode.resolve(), a.offline, not a.no_captions)
     else:

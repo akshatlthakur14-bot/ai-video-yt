@@ -15,6 +15,7 @@ This writes the episode, renders the video, uploads it to YouTube (if the `YT_*`
 
 ```bash
 python town.py new "In this town, every time you yell, you turn into a giant"   # write the episode
+python town.py voice  episodes/<episode>                                         # free voiceover.mp3 + voiceover.srt only
 python town.py render episodes/<episode>                                         # make the video
 python town.py all "In this town, ..."                                           # both at once
 ```
