@@ -1,0 +1,32 @@
+name: render
+# When clips are pushed, renders every episode that has all 6 clips into output/<episode>.mp4 and commits it.
+on:
+  push:
+    paths: ["episodes/**/clips/**", "episodes/**/episode.json"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg && pip install -r requirements.txt
+      - name: Render ready episodes
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: |
+          for d in episodes/*/; do
+            n=$(ls "$d"clips/clip[1-6].* 2>/dev/null | wc -l)
+            if [ "$n" -ge 6 ]; then python town.py render "$d"; else echo "skip $d ($n/6 clips)"; fi
+          done
+      - name: Commit
+        run: |
+          git config user.name "town-bot"
+          git config user.email "town-bot@users.noreply.github.com"
+          git add output/
+          git commit -m "Render episodes" || echo "nothing to commit"
+          git push

@@ -1,0 +1,40 @@
+name: new-episode
+# Writes the next episode (script, character bible, 6 clip prompts) from topics.txt and commits it.
+on:
+  schedule:
+    - cron: "30 3 * * 1"   # Mondays 09:00 IST
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "Rule for the episode (empty = next line of topics.txt)"
+        required: false
+permissions:
+  contents: write
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -r requirements.txt && npm install -g @anthropic-ai/claude-code
+      - name: Write episode
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TOPIC: ${{ github.event.inputs.topic }}
+        run: |
+          if [ -z "$TOPIC" ]; then
+            TOPIC=$(grep -v '^#' topics.txt | grep . | head -1)
+            [ -z "$TOPIC" ] && { echo "topics.txt is empty"; exit 0; }
+            grep -vxF "$TOPIC" topics.txt > t && mv t topics.txt
+          fi
+          python town.py new "$TOPIC"
+      - name: Commit
+        run: |
+          git config user.name "town-bot"
+          git config user.email "town-bot@users.noreply.github.com"
+          git add episodes/ topics.txt
+          git commit -m "New episode prompts" || echo "nothing to commit"
+          git push

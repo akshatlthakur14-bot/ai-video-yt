@@ -1,56 +1,52 @@
-# YOUR PAGE NAME: an AI video page
+# IN THIS TOWN
 
-**Niche:** YOUR NICHE IN ONE LINE
+**Niche:** Roblox-style animated "what-if world rule" stories, told in 60 seconds by a kid narrator, the Green Hat Kid.
+*"In this town, every time you tell a lie, you shrink an inch."*
 
-One command in, one short vertical video out:
+## One command per step
 
 ```bash
-python make.py "your topic here"
+python town.py new "In this town, every time you yell, you turn into a giant"   # write the episode
+python town.py render episodes/<episode>                                         # make the video
+python town.py all "In this town, ..."                                           # both at once
 ```
 
-You get `output/<date>-<topic>.mp4` (1080×1920, about 25 s, captions burned in) and a `.json` next to it with the script and a ready-to-paste post caption.
-
-## What it does
-
-| Step | Tool | What happens |
+| Step | Tool | Output |
 |---|---|---|
-| 1. Topic | you, `topics.txt`, or Claude | Give a topic, take the next line of `topics.txt` (`--next`), or give nothing and Claude picks a new one it hasn't covered yet (`output/history.json`) |
-| 2. Script | `claude -p` | A hook in the first 2 s, one idea, a payoff and a follow line, in 55–75 words. Returned as JSON with stock-footage search terms |
-| 3. Voice | edge-tts (free) | Neural voice plus **timings for each word** |
-| 4. Visuals | Pexels API (free) | Portrait stock clips for each search term, a cut every ~2.8 s with a slow push-in. Falls back to animated gradients if there's no key |
-| 5. Captions | ASS + libass | 3 words at a time, the word being spoken highlighted, a pop-in on each phrase, a title card for the hook, a page tag at the top |
-| 6. Video | ffmpeg | Puts it all together, with optional background music from `assets/music/*.mp3` at 12% volume |
+| 1. Rule | you or `topics.txt` | one "In this town..." rule |
+| 2. Script and storyboard | `claude -p` | `episodes/<ep>/episode.json`: a 159-word voiceover in 6 blocks (hook, world, "but me?", conflict, climax, heart), a character bible and 4–6 timed shots per clip |
+| 3. Video prompts | `town.py` | `prompts/clip1..6.json`, one self-contained prompt per clip (style block, the bible text word for word, timed shots, negative prompt), plus `EPISODE.md` with everything in one place |
+| 4. Clips | your video generator | save the six 10-second clips as `episodes/<ep>/clips/clip1.mp4 … clip6.mp4` |
+| 5. Voice | ElevenLabs (if you have a key) or edge-tts (free child voice) | one voiceover block per clip, placed at that clip's first cut and sped up to 1.2× at most so the words stay on their shots |
+| 6. Final video | ffmpeg + libass | `output/<ep>.mp4`: 1080×1920, 60 s, captions 3 words at a time with the spoken word highlighted, an "IN THIS TOWN" tag at the top |
 
-## Setup (5 minutes)
+`render` works before you have any clips: missing clips become labelled placeholders, so you can check timing first.
+
+## Setup
 
 ```bash
-# 1. ffmpeg   (mac: brew install ffmpeg · windows: winget install ffmpeg · linux: apt install ffmpeg)
-# 2. python deps
+# ffmpeg   (mac: brew install ffmpeg · windows: winget install ffmpeg)
 pip install -r requirements.txt
-# 3. Claude Code CLI (it writes the scripts), logged in with your Pro plan
-npm install -g @anthropic-ai/claude-code && claude
-# 4. keys
-cp .env.example .env     # paste your free Pexels key: https://www.pexels.com/api/
+npm install -g @anthropic-ai/claude-code && claude     # log in once
+cp .env.example .env                                    # optional: ElevenLabs key + voice id
 ```
 
-Edit `page.json` to set the page name, niche, audience, tone, voice and accent colour.
+## Automation (GitHub Actions)
 
-## Commands
+- **`new-episode.yml`** runs every Monday (or by hand with a topic). It takes the next rule from `topics.txt`, writes the episode and commits the prompts. Needs the `ANTHROPIC_API_KEY` secret.
+- **`render.yml`** runs whenever clips are pushed. It renders every episode that has all 6 clips and commits `output/<ep>.mp4`. Uses the `ELEVENLABS_API_KEY` and `ELEVENLABS_VOICE_ID` secrets if they're set, otherwise edge-tts.
 
-```bash
-python make.py "topic"                                   # a topic you choose
-python make.py                                           # Claude picks a fresh topic
-python make.py --next                                    # next unused line of topics.txt
-python make.py --script examples/sample_script.json      # skip the LLM step
-python make.py --script examples/sample_script.json --offline   # test render: no TTS, no Pexels, no network
-```
+## Episodes
 
-## Scheduled run
-
-`.github/workflows/daily.yml` makes a video every day at 09:00 IST and commits it to `output/`. You can also start it by hand from the Actions tab and give it a topic. It needs two repo secrets: `ANTHROPIC_API_KEY` and `PEXELS_API_KEY`.
+| Episode | Status |
+|---|---|
+| [The Town Where Lies Make You Shrink](episodes/lies-make-you-shrink/EPISODE.md) 🤏😳 | prompts ready |
 
 ## Rules this repo follows
 
-- No keys in git: `.env` is gitignored. Secrets live in `.env` locally and in GitHub Secrets for the scheduled run.
-- Only footage with the right to use it: Pexels (free licence), with no real person's face or voice used without consent and no copyrighted music. Only put music you have the rights to in `assets/music/`.
-- Font: Anton (SIL Open Font License), bundled in `assets/fonts/`.
+- No keys in git. `.env` is gitignored, and CI uses GitHub Secrets.
+- Original story and characters, no real person's face or voice, and no copyrighted music (any music in `assets/music/` must be licensed).
+- The generated clips have no on-screen text. Captions are added only in the final render (`--no-captions` turns them off).
+- Font: Anton (SIL Open Font License).
+
+`make.py` is the earlier stock-footage pipeline (Pexels plus edge-tts). `town.py` reuses its caption and ffmpeg helpers.

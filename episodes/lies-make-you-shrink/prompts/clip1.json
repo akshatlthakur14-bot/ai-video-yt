@@ -1,0 +1,72 @@
+{
+  "series": "In This Town",
+  "episode_title": "The Town Where Lies Make You Shrink",
+  "clip_number": 1,
+  "duration_seconds": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 60,
+  "voiceover_sync_reference": "In this town, every time you tell a lie, you shrink an inch. Dad said he loved Mom's meatloaf. Poof. Now he needs a ladder for the couch.",
+  "visual_style": "Roblox in-engine gameplay look, classic blocky Roblox avatars with 2D decal faces that change expression, Bloxburg-style suburban town, bright saturated sunlight, soft bloom, candy-bright colors, smooth stiff blocky character animation",
+  "characters": [
+    {
+      "name": "Dad",
+      "description": "classic blocky Roblox avatar, short flat brown block hair, navy-blue polo shirt, khaki pants, brown shoes, peach-yellow skin, 2D decal face with thick brown eyebrows and a short brown mustache"
+    },
+    {
+      "name": "Mom",
+      "description": "classic blocky Roblox avatar, shoulder-length auburn hair, hot-pink cardigan over a white t-shirt, light-blue jeans, white sneakers, peach-yellow skin, 2D decal face with long eyelashes and pink lips"
+    }
+  ],
+  "setting": "cozy family dining room and living room with wood floors, a red patterned rug and a fireplace, midday, sunny",
+  "lighting": "bright saturated midday sun through white windows, soft bloom",
+  "shots": [
+    {
+      "time": "0.0-2.0s",
+      "shot_type": "eye-level medium two-shot",
+      "camera_movement": "static",
+      "action": "Dad sits at the dining table, takes a big bite of meatloaf, chews, then gives Mom an exaggerated thumbs-up while Mom watches from across the table",
+      "facial_expression": "Dad: forced wide smile; Mom: one raised eyebrow",
+      "vfx": "none",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "2.0-3.5s",
+      "shot_type": "punch-in close-up on Dad's face",
+      "camera_movement": "static",
+      "action": "a white cartoon smoke cloud bursts around Dad mid-smile",
+      "facial_expression": "Dad: smile flips to a shocked O mouth",
+      "vfx": "white cartoon POOF cloud",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "3.5-5.5s",
+      "shot_type": "eye-level medium shot",
+      "camera_movement": "static",
+      "action": "the cloud clears: Dad is now noticeably shorter, his chin barely above the table edge, holding his fork up high",
+      "facial_expression": "Dad: worried brows; Mom in background: smirk",
+      "vfx": "fading smoke wisps, one blue sweat drop on Dad",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "5.5-8.0s",
+      "shot_type": "wide side shot of the living room",
+      "camera_movement": "tracking left",
+      "action": "a now knee-high Dad climbs a small wooden stepladder to reach the couch seat and flops onto the cushion",
+      "facial_expression": "Dad: straining, then relieved",
+      "vfx": "none",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "8.0-10.0s",
+      "shot_type": "close-up on Mom on the couch",
+      "camera_movement": "slow push-in",
+      "action": "Mom sips from a plain white mug and side-eyes tiny Dad next to her",
+      "facial_expression": "Mom: amused smirk",
+      "vfx": "none",
+      "transition_out": "hard cut"
+    }
+  ],
+  "audio": "no voiceover, no dialogue, no music; light ambient SFX only: fork clinks, a cartoon poof sound, wooden ladder creaks, soft room tone",
+  "negative_prompt": "captions, subtitles, on-screen text, readable signs, letters, watermark, logo, voiceover, narration, talking audio, music, realistic humans, smooth realistic skin, anime style, distorted limbs, extra fingers, melted faces, morphing characters, inconsistent outfits, blurry, low quality"
+}

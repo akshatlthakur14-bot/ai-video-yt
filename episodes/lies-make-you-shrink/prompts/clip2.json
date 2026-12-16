@@ -1,0 +1,76 @@
+{
+  "series": "In This Town",
+  "episode_title": "The Town Where Lies Make You Shrink",
+  "clip_number": 2,
+  "duration_seconds": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 60,
+  "voiceover_sync_reference": "Kids said the dog ate their homework. Poof. The mayor promised lower taxes, and now gives speeches standing on a soup can. Nobody minded being small.",
+  "visual_style": "Roblox in-engine gameplay look, classic blocky Roblox avatars with 2D decal faces that change expression, Bloxburg-style suburban town, bright saturated sunlight, soft bloom, candy-bright colors, smooth stiff blocky character animation",
+  "characters": [
+    {
+      "name": "Homework Kid",
+      "description": "classic blocky Roblox avatar, orange hoodie, blue shorts, red baseball cap worn backwards, white sneakers, peach-yellow skin, 2D decal face with freckles"
+    },
+    {
+      "name": "Brown Dog",
+      "description": "blocky Roblox-style dog, brown body with a white patch over one eye, square snout, stubby tail"
+    },
+    {
+      "name": "The Mayor",
+      "description": "classic blocky Roblox avatar, black suit, white shirt, red tie, a red diagonal sash across the chest, grey slicked-back block hair, grey handlebar mustache, black shoes, peach-yellow skin, 2D decal face with a confident smirk"
+    }
+  ],
+  "setting": "bright school hallway with lockers, then a town square stage with bunting, then a suburban street with Tudor cottages, midday, sunny",
+  "lighting": "bright saturated midday sun, soft bloom",
+  "shots": [
+    {
+      "time": "0.0-2.0s",
+      "shot_type": "POV shot from behind a teacher's desk",
+      "camera_movement": "static",
+      "action": "Homework Kid holds up a torn, blank sheet of paper toward the camera, the Brown Dog sits beside him wagging its tail",
+      "facial_expression": "Homework Kid: nervous guilty grin",
+      "vfx": "none",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "2.0-3.5s",
+      "shot_type": "eye-level medium shot",
+      "camera_movement": "static",
+      "action": "a white smoke cloud bursts and Homework Kid shrinks to the dog's height, now eye to eye with the Brown Dog",
+      "facial_expression": "Homework Kid: shocked O mouth",
+      "vfx": "white cartoon POOF cloud",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "3.5-6.0s",
+      "shot_type": "low-angle hero shot",
+      "camera_movement": "slow push-in",
+      "action": "The Mayor, now tiny, stands on top of a plain red soup can with a blank white label on a stage, gesturing grandly with one blocky arm",
+      "facial_expression": "The Mayor: confident smirk",
+      "vfx": "fading smoke wisp near the can",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "6.0-8.0s",
+      "shot_type": "punch-in close-up on The Mayor",
+      "camera_movement": "static",
+      "action": "the soup can wobbles and The Mayor windmills his arms to keep his balance",
+      "facial_expression": "The Mayor: smirk turns to worried brows",
+      "vfx": "blue sweat drop",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "8.0-10.0s",
+      "shot_type": "wide establishing shot of the street",
+      "camera_movement": "tracking right",
+      "action": "tiny knee-high residents happily walk normal-size dogs that tower over them, wave to each other and water flower beds",
+      "facial_expression": "residents: happy smiles",
+      "vfx": "small yellow sparkle stars",
+      "transition_out": "hard cut"
+    }
+  ],
+  "audio": "no voiceover, no dialogue, no music; light ambient SFX only: school hallway murmur, a cartoon poof sound, light town-square crowd ambience, birds",
+  "negative_prompt": "captions, subtitles, on-screen text, readable signs, letters, watermark, logo, voiceover, narration, talking audio, music, realistic humans, smooth realistic skin, anime style, distorted limbs, extra fingers, melted faces, morphing characters, inconsistent outfits, blurry, low quality"
+}

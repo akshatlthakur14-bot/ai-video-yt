@@ -1,0 +1,113 @@
+{
+  "episode_title": "The Town Where Lies Make You Shrink",
+  "upload_title": "The Town Where Lies Make You Shrink 🤏😳 #shorts #roblox #story",
+  "rule": "In this town, every time you tell a lie, you shrink an inch.",
+  "characters": {
+    "Green Hat Kid": "classic blocky Roblox avatar, lime-green hooded beanie shaped like a cute three-eyed alien with two pointed ear flaps and a small antenna, bright lime-green t-shirt, black pants, black shoes, peach-yellow skin, simple 2D decal face with big eyes and a small mouth; the kid's blocky proportions never change, only overall scale",
+    "Dad": "classic blocky Roblox avatar, short flat brown block hair, navy-blue polo shirt, khaki pants, brown shoes, peach-yellow skin, 2D decal face with thick brown eyebrows and a short brown mustache",
+    "Mom": "classic blocky Roblox avatar, shoulder-length auburn hair, hot-pink cardigan over a white t-shirt, light-blue jeans, white sneakers, peach-yellow skin, 2D decal face with long eyelashes and pink lips",
+    "Mom (new haircut)": "classic blocky Roblox avatar, short lopsided auburn bowl-cut hair with an uneven fringe, hot-pink cardigan over a white t-shirt, light-blue jeans, white sneakers, peach-yellow skin, 2D decal face with long eyelashes and pink lips",
+    "The Mayor": "classic blocky Roblox avatar, black suit, white shirt, red tie, a red diagonal sash across the chest, grey slicked-back block hair, grey handlebar mustache, black shoes, peach-yellow skin, 2D decal face with a confident smirk",
+    "Homework Kid": "classic blocky Roblox avatar, orange hoodie, blue shorts, red baseball cap worn backwards, white sneakers, peach-yellow skin, 2D decal face with freckles",
+    "Ava": "classic blocky Roblox avatar, black hair in two round buns, purple t-shirt with a white star, pink skirt, purple sneakers, peach-yellow skin, 2D decal face with rosy cheeks",
+    "Leo": "classic blocky Roblox avatar, spiky blond block hair, red-and-white striped t-shirt, blue jeans, red sneakers, peach-yellow skin, 2D decal face with a gap-tooth grin",
+    "Mia": "small young blocky Roblox avatar about half the height of the other kids, bright yellow raincoat with the hood down, pink rain boots, two brown pigtails, peach-yellow skin, 2D decal face with big round eyes",
+    "Brown Dog": "blocky Roblox-style dog, brown body with a white patch over one eye, square snout, stubby tail"
+  },
+  "clips": [
+    {
+      "vo": "In this town, every time you tell a lie, you shrink an inch.\nDad said he loved Mom's meatloaf. Poof.\nNow he needs a ladder for the couch.",
+      "characters": ["Dad", "Mom"],
+      "setting": "cozy family dining room and living room with wood floors, a red patterned rug and a fireplace, midday, sunny",
+      "lighting": "bright saturated midday sun through white windows, soft bloom",
+      "audio": "fork clinks, a cartoon poof sound, wooden ladder creaks, soft room tone",
+      "shots": [
+        ["0.0-2.0s", "eye-level medium two-shot", "static", "Dad sits at the dining table, takes a big bite of meatloaf, chews, then gives Mom an exaggerated thumbs-up while Mom watches from across the table", "Dad: forced wide smile; Mom: one raised eyebrow", "none", "hard cut"],
+        ["2.0-3.5s", "punch-in close-up on Dad's face", "static", "a white cartoon smoke cloud bursts around Dad mid-smile", "Dad: smile flips to a shocked O mouth", "white cartoon POOF cloud", "hard cut"],
+        ["3.5-5.5s", "eye-level medium shot", "static", "the cloud clears: Dad is now noticeably shorter, his chin barely above the table edge, holding his fork up high", "Dad: worried brows; Mom in background: smirk", "fading smoke wisps, one blue sweat drop on Dad", "hard cut"],
+        ["5.5-8.0s", "wide side shot of the living room", "tracking left", "a now knee-high Dad climbs a small wooden stepladder to reach the couch seat and flops onto the cushion", "Dad: straining, then relieved", "none", "hard cut"],
+        ["8.0-10.0s", "close-up on Mom on the couch", "slow push-in", "Mom sips from a plain white mug and side-eyes tiny Dad next to her", "Mom: amused smirk", "none", "hard cut"]
+      ]
+    },
+    {
+      "vo": "Kids said the dog ate their homework. Poof.\nThe mayor promised lower taxes, and now gives speeches standing on a soup can.\nNobody minded being small.",
+      "characters": ["Homework Kid", "Brown Dog", "The Mayor"],
+      "setting": "bright school hallway with lockers, then a town square stage with bunting, then a suburban street with Tudor cottages, midday, sunny",
+      "lighting": "bright saturated midday sun, soft bloom",
+      "audio": "school hallway murmur, a cartoon poof sound, light town-square crowd ambience, birds",
+      "shots": [
+        ["0.0-2.0s", "POV shot from behind a teacher's desk", "static", "Homework Kid holds up a torn, blank sheet of paper toward the camera, the Brown Dog sits beside him wagging its tail", "Homework Kid: nervous guilty grin", "none", "hard cut"],
+        ["2.0-3.5s", "eye-level medium shot", "static", "a white smoke cloud bursts and Homework Kid shrinks to the dog's height, now eye to eye with the Brown Dog", "Homework Kid: shocked O mouth", "white cartoon POOF cloud", "hard cut"],
+        ["3.5-6.0s", "low-angle hero shot", "slow push-in", "The Mayor, now tiny, stands on top of a plain red soup can with a blank white label on a stage, gesturing grandly with one blocky arm", "The Mayor: confident smirk", "fading smoke wisp near the can", "hard cut"],
+        ["6.0-8.0s", "punch-in close-up on The Mayor", "static", "the soup can wobbles and The Mayor windmills his arms to keep his balance", "The Mayor: smirk turns to worried brows", "blue sweat drop", "hard cut"],
+        ["8.0-10.0s", "wide establishing shot of the street", "tracking right", "tiny knee-high residents happily walk normal-size dogs that tower over them, wave to each other and water flower beds", "residents: happy smiles", "small yellow sparkle stars", "hard cut"]
+      ]
+    },
+    {
+      "vo": "But me? I was different.\nWhen I told the truth... I grew.\nA whole inch, every time. By ten, I was taller than my dad.",
+      "characters": ["Green Hat Kid", "Dad"],
+      "setting": "suburban sidewalk outside a brick house with white windows, then the kid's bedroom doorway, then the front lawn, late afternoon",
+      "lighting": "warm golden-hour glow, soft bloom",
+      "audio": "gentle breeze, a cartoon poof sound, sparkle chime, distant birds",
+      "shots": [
+        ["0.0-2.5s", "eye-level medium shot of Green Hat Kid alone on the sidewalk", "slow push-in", "Green Hat Kid stands still on the sidewalk, looking at the camera", "Green Hat Kid: thoughtful, a little unsure", "none", "hard cut"],
+        ["2.5-4.0s", "eye-level medium shot", "static", "Green Hat Kid nods honestly and points to their own chest; a smoke cloud bursts and the kid stretches taller with squash-and-stretch", "Green Hat Kid: surprised, then a small smile", "white cartoon POOF cloud, yellow sparkle stars", "hard cut"],
+        ["4.0-6.0s", "insert shot of a white bedroom doorframe", "fast tilt up", "pencil height marks with no numbers appear one after another, each higher than the last, with a puff of smoke at each new mark", "none", "small POOF puffs, sparkles", "hard cut"],
+        ["6.0-8.0s", "eye-level wide two-shot on the front lawn", "static", "Green Hat Kid stands next to Dad; Dad only reaches the kid's knee and looks up", "Dad: proud but awkward smile; Green Hat Kid: sheepish grin", "none", "hard cut"],
+        ["8.0-10.0s", "low-angle shot from Dad's eye level looking up at Green Hat Kid", "slow push-in", "Green Hat Kid shrugs with both blocky arms", "Green Hat Kid: small proud smile", "yellow sparkle stars", "hard cut"]
+      ]
+    },
+    {
+      "vo": "And the truth got me in trouble. Mom's haircut? Weird. My friends' game? Boring.\nI tried lying to shrink back... nothing.\nNobody wanted the giant around.",
+      "characters": ["Green Hat Kid", "Mom (new haircut)", "Ava", "Leo"],
+      "setting": "family living room with a staircase, then a backyard with a picnic table, then a quiet street curb, afternoon",
+      "lighting": "bright afternoon sun indoors and out, turning slightly cooler and greyer on the final shot",
+      "audio": "a cartoon poof sound, a bonk on the ceiling, backyard birds, footsteps walking away",
+      "shots": [
+        ["0.0-2.0s", "eye-level medium two-shot in the living room", "static", "Mom (new haircut) touches her lopsided bowl cut hopefully; tall Green Hat Kid winces and tilts their head, then a smoke cloud bursts and the kid grows until their head bonks the ceiling", "Mom: hopeful smile; Green Hat Kid: honest wince", "white cartoon POOF cloud", "hard cut"],
+        ["2.0-3.0s", "punch-in close-up on Mom", "static", "Mom crosses her arms", "Mom: offended angry brows", "smoke wisps at frame edge", "hard cut"],
+        ["3.0-5.0s", "eye-level medium shot at the backyard picnic table", "static", "Ava and Leo play a board game with blank colored pieces; Green Hat Kid, crouched and too big for the bench, yawns; a smoke cloud bursts and the kid grows bigger", "Ava and Leo: eye-roll, annoyed brows", "white cartoon POOF cloud", "hard cut"],
+        ["5.0-7.0s", "punch-in close-up on Green Hat Kid", "static", "Green Hat Kid squeezes their eyes shut with fingers crossed, straining; nothing happens", "Green Hat Kid: straining, then deflated", "one blue sweat drop, no poof", "hard cut"],
+        ["7.0-10.0s", "high-angle shot looking down", "slow push-in", "giant Green Hat Kid sits alone on the curb, knees pulled up, while small Ava and Leo walk away in the background", "Green Hat Kid: sad, one blue tear drop", "blue cartoon tear drop", "hard cut"]
+      ]
+    },
+    {
+      "vo": "Then one stormy night, the old shed collapsed. Little Mia was trapped underneath.\n\nI had to grow.\n\nSo I told the biggest truth I had...\n\nI was lonely.",
+      "characters": ["Green Hat Kid", "Mia"],
+      "setting": "backyard at night with a wooden garden shed, pine trees and a picket fence, heavy storm",
+      "lighting": "dark blue-grey night, heavy rain, white lightning flashes, a warm porch light from the house",
+      "audio": "heavy rain, thunder, wooden crash, wind; light ambient only",
+      "shots": [
+        ["0.0-1.5s", "wide establishing shot of the backyard", "static", "heavy rain lashes the old wooden shed; lightning flashes across the sky", "none", "rain, lightning flash", "hard cut"],
+        ["1.5-3.0s", "eye-level medium shot of the shed", "slight camera shake", "the shed roof caves in with splintering planks and a burst of dust", "none", "splinters, dust and smoke, rain", "hard cut"],
+        ["3.0-5.0s", "POV through a gap in the collapsed boards", "static", "Mia is curled up under a fallen beam, rain dripping through the gaps", "Mia: crying, scared", "blue cartoon tear drops, dripping water", "hard cut"],
+        ["5.0-7.5s", "close-up on Green Hat Kid standing in the rain", "slow push-in", "Green Hat Kid clenches their fists, then their mouth trembles as if confessing something", "Green Hat Kid: determined, then trembling with a single blue tear", "rain, one blue tear drop", "hard cut"],
+        ["7.5-10.0s", "low-angle wide shot", "fast tilt up", "a giant white smoke cloud explodes and Green Hat Kid shoots upward with squash-and-stretch, past the tops of the pine trees, lightning behind", "Green Hat Kid: brave, steady", "giant white cartoon POOF cloud, swirling yellow sparkle stars, lightning", "hard cut"]
+      ]
+    },
+    {
+      "vo": "I lifted the roof like a lid. Mia hugged my finger.\nIn this town, lies make you small...\nbut the truth made me just big enough.",
+      "characters": ["Green Hat Kid", "Mia", "Dad", "Mom (new haircut)", "The Mayor", "Ava", "Leo"],
+      "setting": "the same backyard at dawn after the storm, with puddles, a picket fence, pine trees and the collapsed shed",
+      "lighting": "rain easing into a warm golden sunrise, storm clouds parting, soft bloom",
+      "audio": "last raindrops, birds starting to sing, light wind, a sparkle chime",
+      "shots": [
+        ["0.0-2.5s", "low-angle wide shot", "static", "giant Green Hat Kid kneels and lifts the shed roof off like a lid with both blocky hands", "Green Hat Kid: focused", "dripping water, last rain", "hard cut"],
+        ["2.5-4.0s", "high-angle medium shot", "static", "Mia runs out from under the roof, stops and looks up", "Mia: relieved, teary smile", "small yellow sparkle stars", "hard cut"],
+        ["4.0-6.0s", "close-up insert", "slow push-in", "Mia wraps both arms around one of the kid's giant blocky fingers", "Mia: happy, eyes closed", "floating red hearts", "hard cut"],
+        ["6.0-8.0s", "wide establishing shot", "slow crane up", "tiny Dad, Mom (new haircut), The Mayor, Ava and Leo gather around the giant kid's feet in the sunrise, waving and cheering", "everyone: big happy smiles", "yellow sparkle stars, floating red hearts", "hard cut"],
+        ["8.0-10.0s", "close-up on giant Green Hat Kid's face against the sunrise", "slow push-in", "Green Hat Kid looks down at the town", "Green Hat Kid: warm, content smile", "twinkling yellow sparkle stars", "soft fade to warm light (final shot)"]
+      ]
+    }
+  ],
+  "editing_notes": [
+    "Clip 1: voiceover starts at 0.0s on the dining-table shot; hit 'Poof' on the 2.0s close-up cut.",
+    "Clip 2: start at 0.2s; 'Poof' lands on the 2.0s cut; 'soup can' lands on the 3.5s mayor shot.",
+    "Clip 3: 'But me?' on the 0.0s push-in; 'I grew' on the 2.5s poof; 'taller than my dad' on the 6.0s two-shot.",
+    "Clip 4: 'Weird' on the 2.0s Mom close-up; 'Boring' on the 3.0s picnic shot; 'nothing' on the 5.0s close-up; 'Nobody wanted the giant around' over the high-angle curb shot.",
+    "Clip 5: 'collapsed' on the 1.5s crash; leave a beat of silence before 'I was lonely', landing on the 7.5s giant poof.",
+    "Clip 6: 'like a lid' on the 0.0s lift; 'hugged my finger' on the 4.0s insert; let the final line breathe over the last push-in.",
+    "Optional SFX: poof (every transformation), whoosh (growth), sparkle chime (sparkles), bonk (ceiling), thunder crack (clip 5), sad piano sting (clip 4 curb shot), soft warm pad (clip 6)."
+  ],
+  "consistency_tip": "Generate Clip 1 first, then use its best frame of the Green Hat Kid as the character reference image for Clips 2-6."
+}

@@ -1,0 +1,72 @@
+{
+  "series": "In This Town",
+  "episode_title": "The Town Where Lies Make You Shrink",
+  "clip_number": 5,
+  "duration_seconds": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 60,
+  "voiceover_sync_reference": "Then one stormy night, the old shed collapsed. Little Mia was trapped underneath. I had to grow. So I told the biggest truth I had... I was lonely.",
+  "visual_style": "Roblox in-engine gameplay look, classic blocky Roblox avatars with 2D decal faces that change expression, Bloxburg-style suburban town, bright saturated sunlight, soft bloom, candy-bright colors, smooth stiff blocky character animation",
+  "characters": [
+    {
+      "name": "Green Hat Kid",
+      "description": "classic blocky Roblox avatar, lime-green hooded beanie shaped like a cute three-eyed alien with two pointed ear flaps and a small antenna, bright lime-green t-shirt, black pants, black shoes, peach-yellow skin, simple 2D decal face with big eyes and a small mouth; the kid's blocky proportions never change, only overall scale"
+    },
+    {
+      "name": "Mia",
+      "description": "small young blocky Roblox avatar about half the height of the other kids, bright yellow raincoat with the hood down, pink rain boots, two brown pigtails, peach-yellow skin, 2D decal face with big round eyes"
+    }
+  ],
+  "setting": "backyard at night with a wooden garden shed, pine trees and a picket fence, heavy storm",
+  "lighting": "dark blue-grey night, heavy rain, white lightning flashes, a warm porch light from the house",
+  "shots": [
+    {
+      "time": "0.0-1.5s",
+      "shot_type": "wide establishing shot of the backyard",
+      "camera_movement": "static",
+      "action": "heavy rain lashes the old wooden shed; lightning flashes across the sky",
+      "facial_expression": "none",
+      "vfx": "rain, lightning flash",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "1.5-3.0s",
+      "shot_type": "eye-level medium shot of the shed",
+      "camera_movement": "slight camera shake",
+      "action": "the shed roof caves in with splintering planks and a burst of dust",
+      "facial_expression": "none",
+      "vfx": "splinters, dust and smoke, rain",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "3.0-5.0s",
+      "shot_type": "POV through a gap in the collapsed boards",
+      "camera_movement": "static",
+      "action": "Mia is curled up under a fallen beam, rain dripping through the gaps",
+      "facial_expression": "Mia: crying, scared",
+      "vfx": "blue cartoon tear drops, dripping water",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "5.0-7.5s",
+      "shot_type": "close-up on Green Hat Kid standing in the rain",
+      "camera_movement": "slow push-in",
+      "action": "Green Hat Kid clenches their fists, then their mouth trembles as if confessing something",
+      "facial_expression": "Green Hat Kid: determined, then trembling with a single blue tear",
+      "vfx": "rain, one blue tear drop",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "7.5-10.0s",
+      "shot_type": "low-angle wide shot",
+      "camera_movement": "fast tilt up",
+      "action": "a giant white smoke cloud explodes and Green Hat Kid shoots upward with squash-and-stretch, past the tops of the pine trees, lightning behind",
+      "facial_expression": "Green Hat Kid: brave, steady",
+      "vfx": "giant white cartoon POOF cloud, swirling yellow sparkle stars, lightning",
+      "transition_out": "hard cut"
+    }
+  ],
+  "audio": "no voiceover, no dialogue, no music; light ambient SFX only: heavy rain, thunder, wooden crash, wind; light ambient only",
+  "negative_prompt": "captions, subtitles, on-screen text, readable signs, letters, watermark, logo, voiceover, narration, talking audio, music, realistic humans, smooth realistic skin, anime style, distorted limbs, extra fingers, melted faces, morphing characters, inconsistent outfits, blurry, low quality"
+}

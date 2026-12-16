@@ -252,9 +252,10 @@ def ass_escape(s: str) -> str:
 
 def chunk_words(words: list[dict], max_words: int = 3) -> list[list[dict]]:
     chunks, cur = [], []
-    for w in words:
+    for i, w in enumerate(words):
         cur.append(w)
-        if len(cur) >= max_words or w["w"].rstrip()[-1:] in ".!?,":
+        gap = words[i + 1]["start"] - w["end"] if i + 1 < len(words) else 0
+        if len(cur) >= max_words or w["w"].rstrip()[-1:] in ".!?," or gap > 0.3:
             chunks.append(cur)
             cur = []
     if cur:
@@ -284,8 +285,9 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     ev = []
     # brand tag for the whole video, title card for the hook window
     ev.append(f"Dialogue: 2,{ass_time(0)},{ass_time(total)},Brand,,0,0,0,,{ass_escape(page['page_name'].upper())}")
-    ev.append(f"Dialogue: 2,{ass_time(0)},{ass_time(2.6)},Title,,0,0,0,,"
-              r"{\fad(80,250)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}" + ass_escape(s["title"].upper()))
+    if s.get("title"):
+        ev.append(f"Dialogue: 2,{ass_time(0)},{ass_time(2.6)},Title,,0,0,0,,"
+                  r"{\fad(80,250)\fscx70\fscy70\t(0,160,\fscx100\fscy100)}" + ass_escape(s["title"].upper()))
     chunks = chunk_words(words)
     for ci, ch in enumerate(chunks):
         chunk_end = chunks[ci + 1][0]["start"] if ci + 1 < len(chunks) else total

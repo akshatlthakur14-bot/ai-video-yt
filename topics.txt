@@ -1,1 +1,10 @@
-# one topic per line. `python make.py --next` uses the first one not yet made.
+# one rule per line. The scheduled run turns the first unused one into a new episode.
+In this town, everyone's feelings become their own personal weather. The narrator's house always has sunshine because they hide every sad feeling.
+In this town, every time you blow out your birthday candles, you swap ages with whoever you're thinking of.
+In this town, every time someone hugs you, you glow brighter. The new kid is the dimmest in town.
+In this town, every time you yell, you turn into a giant for one minute.
+In this town, your pet turns into whatever you feed it.
+In this town, every time you break a promise, a crack appears in your house.
+In this town, money grows on trees, but only for people who give some away.
+In this town, every time you truly say sorry, whatever you broke repairs itself.
+In this town, everyone gets a superpower on their tenth birthday.

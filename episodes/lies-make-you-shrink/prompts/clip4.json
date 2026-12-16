@@ -1,0 +1,80 @@
+{
+  "series": "In This Town",
+  "episode_title": "The Town Where Lies Make You Shrink",
+  "clip_number": 4,
+  "duration_seconds": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 60,
+  "voiceover_sync_reference": "And the truth got me in trouble. Mom's haircut? Weird. My friends' game? Boring. I tried lying to shrink back... nothing. Nobody wanted the giant around.",
+  "visual_style": "Roblox in-engine gameplay look, classic blocky Roblox avatars with 2D decal faces that change expression, Bloxburg-style suburban town, bright saturated sunlight, soft bloom, candy-bright colors, smooth stiff blocky character animation",
+  "characters": [
+    {
+      "name": "Green Hat Kid",
+      "description": "classic blocky Roblox avatar, lime-green hooded beanie shaped like a cute three-eyed alien with two pointed ear flaps and a small antenna, bright lime-green t-shirt, black pants, black shoes, peach-yellow skin, simple 2D decal face with big eyes and a small mouth; the kid's blocky proportions never change, only overall scale"
+    },
+    {
+      "name": "Mom (new haircut)",
+      "description": "classic blocky Roblox avatar, short lopsided auburn bowl-cut hair with an uneven fringe, hot-pink cardigan over a white t-shirt, light-blue jeans, white sneakers, peach-yellow skin, 2D decal face with long eyelashes and pink lips"
+    },
+    {
+      "name": "Ava",
+      "description": "classic blocky Roblox avatar, black hair in two round buns, purple t-shirt with a white star, pink skirt, purple sneakers, peach-yellow skin, 2D decal face with rosy cheeks"
+    },
+    {
+      "name": "Leo",
+      "description": "classic blocky Roblox avatar, spiky blond block hair, red-and-white striped t-shirt, blue jeans, red sneakers, peach-yellow skin, 2D decal face with a gap-tooth grin"
+    }
+  ],
+  "setting": "family living room with a staircase, then a backyard with a picnic table, then a quiet street curb, afternoon",
+  "lighting": "bright afternoon sun indoors and out, turning slightly cooler and greyer on the final shot",
+  "shots": [
+    {
+      "time": "0.0-2.0s",
+      "shot_type": "eye-level medium two-shot in the living room",
+      "camera_movement": "static",
+      "action": "Mom (new haircut) touches her lopsided bowl cut hopefully; tall Green Hat Kid winces and tilts their head, then a smoke cloud bursts and the kid grows until their head bonks the ceiling",
+      "facial_expression": "Mom: hopeful smile; Green Hat Kid: honest wince",
+      "vfx": "white cartoon POOF cloud",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "2.0-3.0s",
+      "shot_type": "punch-in close-up on Mom",
+      "camera_movement": "static",
+      "action": "Mom crosses her arms",
+      "facial_expression": "Mom: offended angry brows",
+      "vfx": "smoke wisps at frame edge",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "3.0-5.0s",
+      "shot_type": "eye-level medium shot at the backyard picnic table",
+      "camera_movement": "static",
+      "action": "Ava and Leo play a board game with blank colored pieces; Green Hat Kid, crouched and too big for the bench, yawns; a smoke cloud bursts and the kid grows bigger",
+      "facial_expression": "Ava and Leo: eye-roll, annoyed brows",
+      "vfx": "white cartoon POOF cloud",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "5.0-7.0s",
+      "shot_type": "punch-in close-up on Green Hat Kid",
+      "camera_movement": "static",
+      "action": "Green Hat Kid squeezes their eyes shut with fingers crossed, straining; nothing happens",
+      "facial_expression": "Green Hat Kid: straining, then deflated",
+      "vfx": "one blue sweat drop, no poof",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "7.0-10.0s",
+      "shot_type": "high-angle shot looking down",
+      "camera_movement": "slow push-in",
+      "action": "giant Green Hat Kid sits alone on the curb, knees pulled up, while small Ava and Leo walk away in the background",
+      "facial_expression": "Green Hat Kid: sad, one blue tear drop",
+      "vfx": "blue cartoon tear drop",
+      "transition_out": "hard cut"
+    }
+  ],
+  "audio": "no voiceover, no dialogue, no music; light ambient SFX only: a cartoon poof sound, a bonk on the ceiling, backyard birds, footsteps walking away",
+  "negative_prompt": "captions, subtitles, on-screen text, readable signs, letters, watermark, logo, voiceover, narration, talking audio, music, realistic humans, smooth realistic skin, anime style, distorted limbs, extra fingers, melted faces, morphing characters, inconsistent outfits, blurry, low quality"
+}

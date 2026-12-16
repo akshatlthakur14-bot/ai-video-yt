@@ -1,0 +1,92 @@
+{
+  "series": "In This Town",
+  "episode_title": "The Town Where Lies Make You Shrink",
+  "clip_number": 6,
+  "duration_seconds": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 60,
+  "voiceover_sync_reference": "I lifted the roof like a lid. Mia hugged my finger. In this town, lies make you small... but the truth made me just big enough.",
+  "visual_style": "Roblox in-engine gameplay look, classic blocky Roblox avatars with 2D decal faces that change expression, Bloxburg-style suburban town, bright saturated sunlight, soft bloom, candy-bright colors, smooth stiff blocky character animation",
+  "characters": [
+    {
+      "name": "Green Hat Kid",
+      "description": "classic blocky Roblox avatar, lime-green hooded beanie shaped like a cute three-eyed alien with two pointed ear flaps and a small antenna, bright lime-green t-shirt, black pants, black shoes, peach-yellow skin, simple 2D decal face with big eyes and a small mouth; the kid's blocky proportions never change, only overall scale"
+    },
+    {
+      "name": "Mia",
+      "description": "small young blocky Roblox avatar about half the height of the other kids, bright yellow raincoat with the hood down, pink rain boots, two brown pigtails, peach-yellow skin, 2D decal face with big round eyes"
+    },
+    {
+      "name": "Dad",
+      "description": "classic blocky Roblox avatar, short flat brown block hair, navy-blue polo shirt, khaki pants, brown shoes, peach-yellow skin, 2D decal face with thick brown eyebrows and a short brown mustache"
+    },
+    {
+      "name": "Mom (new haircut)",
+      "description": "classic blocky Roblox avatar, short lopsided auburn bowl-cut hair with an uneven fringe, hot-pink cardigan over a white t-shirt, light-blue jeans, white sneakers, peach-yellow skin, 2D decal face with long eyelashes and pink lips"
+    },
+    {
+      "name": "The Mayor",
+      "description": "classic blocky Roblox avatar, black suit, white shirt, red tie, a red diagonal sash across the chest, grey slicked-back block hair, grey handlebar mustache, black shoes, peach-yellow skin, 2D decal face with a confident smirk"
+    },
+    {
+      "name": "Ava",
+      "description": "classic blocky Roblox avatar, black hair in two round buns, purple t-shirt with a white star, pink skirt, purple sneakers, peach-yellow skin, 2D decal face with rosy cheeks"
+    },
+    {
+      "name": "Leo",
+      "description": "classic blocky Roblox avatar, spiky blond block hair, red-and-white striped t-shirt, blue jeans, red sneakers, peach-yellow skin, 2D decal face with a gap-tooth grin"
+    }
+  ],
+  "setting": "the same backyard at dawn after the storm, with puddles, a picket fence, pine trees and the collapsed shed",
+  "lighting": "rain easing into a warm golden sunrise, storm clouds parting, soft bloom",
+  "shots": [
+    {
+      "time": "0.0-2.5s",
+      "shot_type": "low-angle wide shot",
+      "camera_movement": "static",
+      "action": "giant Green Hat Kid kneels and lifts the shed roof off like a lid with both blocky hands",
+      "facial_expression": "Green Hat Kid: focused",
+      "vfx": "dripping water, last rain",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "2.5-4.0s",
+      "shot_type": "high-angle medium shot",
+      "camera_movement": "static",
+      "action": "Mia runs out from under the roof, stops and looks up",
+      "facial_expression": "Mia: relieved, teary smile",
+      "vfx": "small yellow sparkle stars",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "4.0-6.0s",
+      "shot_type": "close-up insert",
+      "camera_movement": "slow push-in",
+      "action": "Mia wraps both arms around one of the kid's giant blocky fingers",
+      "facial_expression": "Mia: happy, eyes closed",
+      "vfx": "floating red hearts",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "6.0-8.0s",
+      "shot_type": "wide establishing shot",
+      "camera_movement": "slow crane up",
+      "action": "tiny Dad, Mom (new haircut), The Mayor, Ava and Leo gather around the giant kid's feet in the sunrise, waving and cheering",
+      "facial_expression": "everyone: big happy smiles",
+      "vfx": "yellow sparkle stars, floating red hearts",
+      "transition_out": "hard cut"
+    },
+    {
+      "time": "8.0-10.0s",
+      "shot_type": "close-up on giant Green Hat Kid's face against the sunrise",
+      "camera_movement": "slow push-in",
+      "action": "Green Hat Kid looks down at the town",
+      "facial_expression": "Green Hat Kid: warm, content smile",
+      "vfx": "twinkling yellow sparkle stars",
+      "transition_out": "soft fade to warm light (final shot)"
+    }
+  ],
+  "audio": "no voiceover, no dialogue, no music; light ambient SFX only: last raindrops, birds starting to sing, light wind, a sparkle chime",
+  "negative_prompt": "captions, subtitles, on-screen text, readable signs, letters, watermark, logo, voiceover, narration, talking audio, music, realistic humans, smooth realistic skin, anime style, distorted limbs, extra fingers, melted faces, morphing characters, inconsistent outfits, blurry, low quality"
+}
