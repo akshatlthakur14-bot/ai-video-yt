@@ -3,6 +3,14 @@
 **Niche:** Roblox-style animated "what-if world rule" stories, told in 60 seconds by a kid narrator, the Green Hat Kid.
 *"In this town, every time you tell a lie, you shrink an inch."*
 
+## Fully automatic: idea in, video out
+
+```bash
+python auto.py "In this town, every time you yawn, you float"
+```
+
+This writes the episode, renders the video, uploads it to YouTube (if the `YT_*` keys are set) and commits and pushes it. In the cloud, the **publish** workflow does the same from the Actions tab (see below).
+
 ## One command per step
 
 ```bash
